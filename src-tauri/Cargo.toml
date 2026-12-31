@@ -1,0 +1,40 @@
+[package]
+name = "staygreen"
+version = "1.0.0"
+description = "Keeps Teams on Available during your hours, without moving the mouse"
+license = "MIT"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = "=2.8.1"
+
+[dependencies]
+chrono = { version = "=0.4.46", default-features = false, features = ["clock", "serde"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "=2.13.1", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "=2.5.5"
+tauri-plugin-updater = "=2.14.1"
+winreg = "=0.56.0"
+
+[dependencies.windows-sys]
+version = "0.61"
+features = [
+  "Win32_Foundation",
+  "Win32_System_Power",
+  "Win32_System_SystemInformation",
+  "Win32_UI_Input_KeyboardAndMouse",
+]
+
+# Less to compile and link while developing: only our own code can be stepped through.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+lto = "thin"
+opt-level = "s"
+panic = "abort"
+strip = true

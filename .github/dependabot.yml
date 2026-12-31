@@ -1,0 +1,19 @@
+# Weekly updates, a few days after each release, so a broken or hijacked one is usually pulled first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 3, semver-major-days: 7 }
+    groups:
+      window: { update-types: [minor, patch] }
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule: { interval: weekly }
+    cooldown: { default-days: 3, semver-major-days: 7 }
+    groups:
+      rust: { update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 3 }
