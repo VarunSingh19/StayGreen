@@ -53,7 +53,7 @@ export function App() {
   }
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="relative flex h-full flex-col">
       {snapshot !== null &&
         (inSettings ? (
           <SettingsView
@@ -76,7 +76,7 @@ export function App() {
       {problem !== null && (
         <div
           role="alert"
-          className="fixed inset-x-4 bottom-4 flex items-start gap-3 rounded-[10px] bg-[#c4281c] px-3 py-2 text-white shadow-lg"
+          className="absolute inset-x-4 bottom-4 flex items-start gap-3 rounded-[10px] bg-[#c4281c] px-3 py-2 text-white shadow-lg"
         >
           <span className="flex-1">{problem}</span>
           <button type="button" className="font-semibold" onClick={() => setProblem(null)}>

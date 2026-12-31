@@ -40,7 +40,8 @@ Every 3 seconds, while it is started:
 
 - **The screen stays on** through `SetThreadExecutionState`, not Presentation Mode, so Teams notifications aren't muted. It can be switched off.
 - **Started by hand it waits for Start. Started with Windows it starts by itself.**
-- **Closing the window leaves it in the tray.** Quit is in the tray menu and in the settings.
+- **Pressing Start sends the window to the tray** after a moment, long enough to see that it started.
+- **Closing or minimizing the window leaves it in the tray.** Quit is in the tray menu and in the settings.
 - **A second launch** shows the window of the first.
 
 ### The rules that are easy to get wrong
@@ -51,7 +52,6 @@ Every 3 seconds, while it is started:
 - **The idle time is 5 to 240 seconds,** because Teams turns Away at about 300.
 - **A change applies at once,** also while the app is started.
 - **At least one day stays chosen.** All seven is every day.
-- **Close goes to the tray, Minimize to the taskbar.**
 
 ## The window
 
@@ -71,7 +71,7 @@ Every 3 seconds, while it is started:
 
 - **One window, one level.** The settings replace the content; there is no sidebar and no second window.
 - **Nothing has a Save button.** Each change is saved as it is made.
-- **Mac-like:** traffic-light buttons, grouped rounded rows, switches, a segmented control. Mica behind it on Windows 11, a plain colour on Windows 10.
+- **Mac-like:** traffic-light buttons, grouped rounded rows, switches, a segmented control. Frosted glass behind it on Windows 11 (22H2 and newer), a plain colour before that.
 - **Accessible:** everything works from the keyboard, has a name for screen readers, meets 4.5:1 contrast for text, and respects reduced motion.
 
 ## Approaches considered
@@ -94,6 +94,8 @@ StayGreen/
     components/          title bar; ui/ has the switch, rows, segments
     features/            pure text helpers, each with a test
     lib/                 the calls to Rust, the shared types
+  website/               the product page: a desktop with the same window working on it
+  scripts/media/         makes the images and the film from the same window
   src-tauri/src/         everything the app does
     commands.rs          what the window may ask for; no logic
     app.rs               the state the window sees; tells window and tray of changes
@@ -110,7 +112,7 @@ StayGreen/
 
 ## Release
 
-- One file: `StayGreen_<version>_x64-setup.exe`, a per-user installer without admin rights. Its uninstaller also removes the startup entry.
+- One file: `StayGreen-setup.exe`, a per-user installer without admin rights. Its uninstaller also removes the startup entry.
 - Updates come from the project's own GitHub releases and are installed only if signed with our key.
 - The installer isn't signed with a paid certificate, so Windows SmartScreen warns on first run.
 

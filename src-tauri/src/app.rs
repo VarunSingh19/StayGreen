@@ -2,15 +2,21 @@
 
 use std::path::PathBuf;
 use std::sync::Mutex;
+use std::thread;
+use std::time::Duration;
 
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_updater::Update;
 
+use crate::platform::windows::has_glass;
 use crate::services::engine::{Engine, Status};
 use crate::services::{startup, updates};
 use crate::storage::settings::Settings;
 use crate::{tray, window};
+
+/// Long enough to see that it started.
+const SEEN_STARTING: Duration = Duration::from_millis(1500);
 
 pub struct AppState {
     pub engine: Engine,
@@ -38,7 +44,7 @@ pub fn snapshot(app: &AppHandle) -> Snapshot {
         settings: state.engine.settings(),
         status: state.engine.status(),
         open_with_windows: startup::is_enabled(),
-        glass: window::has_glass(),
+        glass: has_glass(),
         version: app.package_info().version.to_string(),
         can_update: updates::configured(app),
         update: update.as_ref().map(|update| update.version.clone()),
@@ -53,6 +59,20 @@ pub fn changed(app: &AppHandle) {
         snapshot.open_with_windows,
     );
     let _ = app.emit("snapshot", snapshot); // no window open is fine
+}
+
+/// Start or Stop in the window. Once started, the window isn't needed and goes to the tray.
+pub fn set_running(app: &AppHandle, running: bool) {
+    app.state::<AppState>().engine.set_running(running);
+    if running {
+        let app = app.clone();
+        thread::spawn(move || {
+            thread::sleep(SEEN_STARTING);
+            if app.state::<AppState>().engine.is_running() {
+                window::close(&app);
+            }
+        });
+    }
 }
 
 pub fn save_settings(app: &AppHandle, settings: Settings) -> Result<(), String> {

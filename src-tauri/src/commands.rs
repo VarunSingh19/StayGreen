@@ -1,8 +1,8 @@
 //! What the window may ask for. No logic here.
 
-use tauri::{AppHandle, State};
+use tauri::AppHandle;
 
-use crate::app::{self, AppState, Snapshot};
+use crate::app::{self, Snapshot};
 use crate::storage::settings::Settings;
 
 #[tauri::command]
@@ -11,8 +11,8 @@ pub fn snapshot(app: AppHandle) -> Snapshot {
 }
 
 #[tauri::command]
-pub fn set_running(state: State<'_, AppState>, running: bool) {
-    state.engine.set_running(running);
+pub fn set_running(app: AppHandle, running: bool) {
+    app::set_running(&app, running);
 }
 
 #[tauri::command]

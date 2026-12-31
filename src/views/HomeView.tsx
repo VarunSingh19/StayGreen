@@ -24,8 +24,9 @@ export function HomeView({ snapshot, onRun, onChange, onUpdate, onSettings }: Pr
       <TitleBar title="StayGreen">
         <button type="button" aria-label="Settings" title="Settings" className="icon-button" onClick={onSettings}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3.2" />
-            <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" />
+            <path d="M3 8h10M19 8h2M3 16h2M11 16h10" />
+            <circle cx="16" cy="8" r="2.6" />
+            <circle cx="8" cy="16" r="2.6" />
           </svg>
         </button>
       </TitleBar>

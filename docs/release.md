@@ -11,9 +11,8 @@
    ```
 
 4. Install it on a PC and use it.
-5. Make a GitHub release with the tag `v<version>` and these three files from `src-tauri/target/release/bundle/nsis/`:
-   - `StayGreen_<version>_x64-setup.exe`, what people download
-   - `StayGreen_<version>_x64-setup.exe.sig`
+5. Make a GitHub release with the tag `v<version>` and these two files from `src-tauri/target/release/upload/`. Keep their names, because the Download buttons and installed apps look for them:
+   - `StayGreen-setup.exe`, what people download
    - `latest.json`, which tells installed apps about the new version
 
 **Keep a copy of the key somewhere safe.** Installed apps accept only updates signed with it. Without it, everyone has to install the next version by hand. Never commit or share it.

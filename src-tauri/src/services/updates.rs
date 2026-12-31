@@ -18,7 +18,7 @@ pub async fn find<R: Runtime>(app: &AppHandle<R>) -> Result<Option<Update>, Stri
     updater
         .check()
         .await
-        .map_err(|_| "Couldn't check. Are you online?".into())
+        .map_err(|_| "Couldn't check. Try later.".into())
 }
 
 /// Closes the app; the installer opens the new version.

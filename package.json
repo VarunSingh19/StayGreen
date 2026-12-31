@@ -11,9 +11,12 @@
     "check": "tsc --noEmit && biome check . && vitest run",
     "check:fix": "biome check --write .",
     "check:rust": "cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test",
-    "release": "tauri build --config src-tauri/release.conf.json && node scripts/latest-json.mjs",
+    "release": "tauri build --config src-tauri/release.conf.json && node scripts/release-files.mjs",
     "tauri": "tauri",
-    "package": "tauri build"
+    "package": "tauri build",
+    "media": "node scripts/media/render.mjs",
+    "site": "vite --config website/vite.config.ts",
+    "build:site": "tsc --noEmit && vite build --config website/vite.config.ts"
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",
@@ -24,6 +27,7 @@
     "@biomejs/biome": "2.6.12",
     "@tailwindcss/vite": "4.3.5",
     "@tauri-apps/cli": "2.13.1",
+    "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",

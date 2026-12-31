@@ -27,6 +27,7 @@ export interface Snapshot {
   settings: Settings;
   status: Status;
   openWithWindows: boolean;
+  /** Whether Windows draws frosted glass behind the window. */
   glass: boolean;
   version: string;
   /** Whether this build knows where its updates are. */

@@ -1,0 +1,359 @@
+/* The page is a desktop: wallpaper, menu bar, windows. Colours and controls come from the app (src/app.css).
+   Sizes are in px, because the app sets the root size for itself. */
+html:has(> .site) {
+  height: auto;
+  overflow: visible;
+  background: light-dark(#e2801a, #2b1505);
+}
+.site {
+  --pane: light-dark(rgb(250 250 250 / 0.8), rgb(30 30 32 / 0.8));
+  --soft: light-dark(#3c3c42, #c9c9cf);
+
+  height: auto;
+  min-height: 100vh;
+  overflow: clip;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  user-select: text;
+}
+
+.wallpaper,
+.wallpaper::after {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: url("/wallpaper/away.jpg") center / cover;
+}
+.wallpaper::after {
+  content: "";
+  background-image: url("/wallpaper/available.jpg");
+  opacity: 0;
+  transition: opacity 1.1s;
+}
+[data-on="true"] .wallpaper::after {
+  opacity: 1;
+}
+
+/* Menu bar */
+.menubar {
+  position: fixed;
+  z-index: 1000;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 34px;
+  padding: 0 14px;
+  background: light-dark(rgb(255 255 255 / 0.62), rgb(20 20 22 / 0.62));
+  backdrop-filter: blur(30px) saturate(1.8);
+  font-size: 14px;
+}
+.menubar nav {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+.menubar b {
+  margin: 0 8px 0 7px;
+}
+.menubar a {
+  padding: 5px 9px;
+  border-radius: 5px;
+}
+#tray {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  border-radius: 5px;
+}
+.menubar a:hover,
+#tray:hover {
+  background: var(--control);
+}
+.menubar time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#tray svg {
+  width: 19px;
+  fill: #77777d;
+  transition: fill 0.4s;
+}
+#tray path {
+  fill: none;
+  stroke: white;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-on="true"] #tray circle {
+  fill: #1f9d45;
+}
+
+/* A notification, where the tray is */
+#note {
+  position: fixed;
+  z-index: 1000;
+  top: 44px;
+  right: 12px;
+  width: min(330px, calc(100vw - 24px));
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--pane);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.2),
+    0 12px 32px rgb(0 0 0 / 0.25);
+  backdrop-filter: blur(30px) saturate(1.8);
+  font-size: 14px;
+  transition:
+    translate 0.35s 0.35s,
+    opacity 0.35s 0.35s;
+}
+#note:empty {
+  opacity: 0;
+  translate: 30px 0;
+  transition: none;
+  pointer-events: none;
+}
+
+/* Windows */
+.win {
+  position: relative;
+  border-radius: 12px;
+  background: var(--pane);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.35),
+    inset 0 0.5px 0 0.5px rgb(255 255 255 / 0.28),
+    0 26px 60px rgb(0 0 0 / 0.34);
+  backdrop-filter: blur(36px) saturate(1.8);
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  user-select: none;
+}
+/* Grey, as in every Mac window that isn't the front one. */
+.title i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--control);
+}
+.title span {
+  margin: 0 auto;
+  translate: -26px 0;
+}
+.text {
+  padding: 10px 32px 32px;
+}
+.text p {
+  margin-top: 14px;
+  max-width: 34em;
+}
+.text a:not(.button) {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site > main {
+  display: grid;
+  gap: 88px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 96px 0 88px;
+}
+.first {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+.readme {
+  flex: 0 1 610px;
+  margin-top: 44px;
+}
+.readme h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 15px;
+}
+.text .get {
+  margin-top: 24px;
+}
+.get .button {
+  padding: 9px 20px;
+  font-size: 16px;
+}
+
+/* The app's own window is thinner glass, so more shows through, as in Windows 11 */
+#demo {
+  flex: none;
+  width: 340px;
+  height: 400px;
+  overflow: hidden;
+  background: var(--glass);
+  font:
+    13px / 1.4 "Segoe UI Variable Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  user-select: none;
+  transition:
+    transform 0.55s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.55s cubic-bezier(0.7, 0, 1, 0.6);
+}
+#demo[data-open="false"] {
+  opacity: 0;
+  transform: translate(var(--x), var(--y)) scale(0.05);
+}
+
+.film {
+  justify-self: end;
+  width: min(980px, 100%);
+  overflow: hidden;
+}
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.last {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+.info {
+  flex: 0 1 480px;
+}
+.info dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 14px;
+  font-size: 15px;
+}
+.info dt {
+  color: var(--soft);
+  text-align: right;
+}
+.info details {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 0.5px solid var(--line);
+  font-size: 15px;
+}
+.info summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.info li {
+  margin-top: 8px;
+}
+.warning {
+  flex: 0 1 540px;
+  margin-top: 72px;
+}
+.warning h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+.site > footer {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto 16px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: light-dark(rgb(255 255 255 / 0.7), rgb(20 20 22 / 0.7));
+  backdrop-filter: blur(30px) saturate(1.8);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 1040px) {
+  .site > main {
+    gap: 40px;
+    padding-top: 66px;
+  }
+  .first,
+  .last {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .readme,
+  .warning {
+    margin-top: 0;
+  }
+  .readme,
+  .info,
+  .warning {
+    flex: none;
+    width: 100%;
+    max-width: 680px;
+  }
+  #demo {
+    align-self: center;
+  }
+}
+@media (max-width: 640px) {
+  .site > main {
+    width: calc(100% - 24px);
+  }
+  .text {
+    padding: 6px 20px 24px;
+  }
+  .readme h1 {
+    font-size: 31px;
+  }
+  .menubar {
+    gap: 6px;
+    height: 44px;
+    padding: 0 8px;
+  }
+  .menubar a {
+    padding: 11px 7px;
+  }
+  #tray {
+    width: 44px;
+    height: 44px;
+  }
+  #note {
+    top: 52px;
+  }
+  .wide,
+  .menubar b,
+  .menubar time span {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  #demo {
+    zoom: 0.86;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper::after,
+  #demo,
+  #note {
+    transition: none;
+  }
+}

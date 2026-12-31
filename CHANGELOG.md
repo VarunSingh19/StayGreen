@@ -9,5 +9,5 @@ The first version, for Windows 10 and 11.
 - Keeps Teams on Available during your hours and days, without moving the mouse.
 - Keeps the screen on, without muting notifications.
 - Night shifts end when they should, also before a day off.
-- Runs from the tray, and can open with Windows.
-- Light and dark, and six colours.
+- Goes to the tray when you press Start, and can open with Windows.
+- Frosted glass on Windows 11, light and dark, and six colours.

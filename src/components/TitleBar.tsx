@@ -19,8 +19,8 @@ export function TitleBar({ title, children }: { title: string; children: ReactNo
         </button>
         <button
           type="button"
-          aria-label="Minimize"
-          title="Minimize"
+          aria-label="Minimize to the tray"
+          title="Minimize to the tray"
           className="light bg-[#febc2e]"
           onClick={() => void api.minimize()}
         >
