@@ -2,7 +2,7 @@
    Sizes are in px, because the app sets the root size for itself. */
 html:has(> .site) {
   height: auto;
-  overflow: visible;
+  overflow: hidden auto;
   background: light-dark(#e2801a, #2b1505);
 }
 .site {
@@ -11,7 +11,7 @@ html:has(> .site) {
 
   height: auto;
   min-height: 100vh;
-  overflow: clip;
+  overflow: visible;
   font-size: 17px;
   line-height: 1.5;
   color: var(--text);
